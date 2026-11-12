@@ -1,64 +1,171 @@
-# Pedro Pacheco — Developer Portfolio (PT / EN)
+# Pedro Pacheco — Developer Portfolio
 
-Portfólio pessoal em **Next.js 15, React 19, TypeScript e GSAP**, baseado na versão personalizada enviada pelo autor. Inclui estudos de caso, 10 capturas públicas do CodeViso, terminal interativo, alternância de idioma e currículo em PDF.
+**Junior Full-Stack Developer · Multimedia Student at ISLA Gaia**
 
-## Executar localmente
+A bilingual, interactive portfolio built with **Next.js, React, TypeScript and GSAP** to showcase my software development experience, freelance work and academic projects.
 
-É necessário ter Node.js instalado (idealmente Node 22).
+[GitHub Profile](https://github.com/pedropacheco004) · [Email Me](mailto:a22411046@mail.islagaia.pt) · [Download CV](public/Pedro_Pacheco_CV.pdf)
+
+## Live Demo
+
+**Coming soon — the portfolio will be deployed on Vercel.**
+
+<!-- After deployment, replace the line above with your actual public URL, for example: [Visit Portfolio](https://YOUR-REAL-URL.vercel.app). -->
+
+## About This Portfolio
+
+This portfolio is both a personal introduction and a demonstration of my approach to building web experiences: clear structure, responsive interfaces, attention to visual design and practical functionality.
+
+It brings together full-stack platforms, client websites, mobile development and multimedia projects. Each project has its own case study covering the context, technologies, development approach and key features.
+
+### Key Features
+
+- **Portuguese / English interface** with a language switcher in the navigation bar.
+- **Detailed project case studies**, with a dedicated page for each project.
+- **Interactive project gallery** with filtering and real screenshots of CodeViso.
+- **Animated interfaces** and transitions built with GSAP.
+- **Interactive terminal** with commands in both supported languages.
+- **Responsive layout** for desktop, tablet and mobile devices.
+- **Downloadable CV** and direct contact links.
+- **Privacy-conscious project presentations**, without exposing private client systems.
+
+## Tech Stack
+
+| Area | Technologies |
+| --- | --- |
+| Framework | Next.js 15 (App Router), React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS, CSS3 |
+| Animation | GSAP |
+| UI & icons | Lucide React |
+| Tooling | Node.js, npm, Git, GitHub |
+| Hosting | Vercel (planned deployment) |
+
+The projects presented in the portfolio also reflect my experience with **PHP, Laravel, Livewire, MySQL/MariaDB, JavaScript, Kotlin and Android development**, as well as knowledge of **Python, C# and C++**.
+
+## Featured Projects
+
+### 01 — SIGE DEALL · Enterprise Management System
+
+**Category:** Professional · **Role:** Full-stack architecture and development
+
+My most extensive software development project: a private enterprise platform designed to centralize real estate development management and operational workflows.
+
+**Technologies:** Laravel 13, PHP 8.3+, Livewire 4, Blade, Tailwind CSS, Eloquent ORM, MySQL/MariaDB.
+
+**Key areas:**
+
+- Real estate project management and construction progress tracking.
+- Tasks, planning, suppliers, budgets, procurement and payments.
+- Document management, commercial processes and executive reporting.
+- Authentication and role-based access control for different user profiles.
+- Relational data modelling and modular application architecture.
+
+> **Confidentiality:** SIGE DEALL is a private project. Its source code, internal interfaces, screenshots and business data are not published here. The portfolio uses a conceptual visual representation instead.
+
+### 02 — CodeViso · Full-Stack Client Platform
+
+**Category:** Personal / Professional · **Role:** UI design and full-stack development
+
+A website and management platform developed to support my freelance activity. It combines a public-facing website with an administrative dashboard and a dedicated client area.
+
+**Technologies:** PHP, MySQL/MariaDB, JavaScript, HTML, CSS and custom APIs.
+
+**Key areas:**
+
+- Responsive institutional website and project portfolio.
+- Client records, messages and content management.
+- Authentication, session handling and role-specific interfaces.
+- Client portal with project progress, shared documents and useful links.
+- Management of news, publications and project approvals.
+
+The case study includes **10 real screenshots**, with third-party identifying information obscured.
+
+![CodeViso homepage screenshot](public/images/codeviso/codeviso-01-home.webp)
+
+### Other Projects
+
+| Project | Focus | Link |
+| --- | --- | --- |
+| **Fredemundus Residence** | Real estate landing page and responsive web design | [Visit website](https://fredemundus.pt/) |
+| **Anchor Partners** | Corporate website for insurance and credit services | [Visit website](https://anchorpartners.pt/) |
+| **Bala Certeira** | Film-related website and multimedia presentation | [Visit website](https://curta-balacerteira.online/) |
+| **Music App** | Android application in Kotlin with Room, playlists and background playback | [GitHub repository](https://github.com/pedropacheco004/Music-APP) |
+| **SHIFT** | Web documentary and audiovisual storytelling | [Visit website](https://projetoshift.pt/) |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js installed (Node.js 22 recommended).
+- npm (included with Node.js).
+
+### Run Locally
 
 ```bash
-npm install
+git clone https://github.com/pedropacheco004/portfolio-pedropacheco.git
+cd portfolio-pedropacheco
+npm ci
 npm run dev
 ```
 
-Aceder a http://localhost:3000
+Open **http://localhost:3000** in your browser.
 
-Antes de publicar:
+### Validate a Production Build
 
 ```bash
 npm run typecheck
 npm run build
+npm run start
 ```
 
-## Alternância de idioma
+The production server also runs locally at **http://localhost:3000**.
 
-No canto superior direito existe um seletor **PT / EN**, visível também em telemóvel. Permite mudar o idioma da homepage, dos estudos de caso de todos os projetos, da galeria, do terminal e das ilustrações conceptuais. O idioma é guardado em `localStorage` (`pedro-portfolio-language`) e mantém-se na navegação entre páginas. O atributo `lang` do HTML também é atualizado. Por defeito o website abre em português.
+## Internationalization
 
-Os textos estão organizados nestes ficheiros:
+The portfolio supports **Portuguese (PT)** and **English (EN)**. Visitors can change the language from the navigation bar, including on mobile devices. The selected language is stored locally in the browser.
 
-- `lib/ui-text.ts` — traduções da interface (homepage, navegação, terminal, estudos de caso, galeria, etc.).
-- `lib/project-translations.ts` — versões inglesas dos sete projetos e legendas das capturas.
-- `lib/projects.ts` — dados originais em português, URLs e ordem dos projetos.
-- `components/language-provider.tsx` — preferência de idioma e contexto React.
+Translation and language-state files:
 
-**Nota:** as capturas reais do CodeViso contêm texto dentro das próprias imagens, pelo que a mudança de idioma não altera o conteúdo gráfico dessas capturas. O CV também mantém o seu idioma original (inglês).
+- `lib/ui-text.ts` — navigation, homepage, terminal and shared interface text.
+- `lib/project-translations.ts` — English project descriptions and screenshot captions.
+- `lib/projects.ts` — project data, original Portuguese content and links.
+- `components/language-provider.tsx` — React language context and persistence.
 
-## Currículo
+**Note:** Text embedded in CodeViso screenshots remains in Portuguese, and the downloadable CV is provided in English.
 
-O currículo fornecido está guardado em `public/Pedro_Pacheco_CV.pdf` e pode ser descarregado nos botões **Descarregar CV / Download CV** do hero e da secção de contacto. Para o atualizar no futuro, basta substituir esse ficheiro mantendo o nome.
+## Project Structure
 
-## Projetos
+```text
+app/                         Next.js pages, layouts and global styles
+  projetos/[slug]/           Individual project case-study pages
+components/                  Reusable UI, navigation, gallery and terminal
+lib/                         Project data and bilingual content
+public/
+  images/codeviso/           Project screenshots
+  Pedro_Pacheco_CV.pdf       Downloadable curriculum vitae
+```
 
-1. **SIGE DEALL** — principal projeto, com diagrama conceptual e sem screenshots nem código privado.
-2. **CodeViso** — estudo de caso com 10 capturas, divididas em grupos e com ampliação.
-3. **Fredemundus Residence** — landing page com link https://fredemundus.pt/.
-4. **Anchor Partners** — website profissional.
-5. **Bala Certeira** — website de curta-metragem.
-6. **Music App** — Android / Kotlin, repositório em https://github.com/pedropacheco004/Music-APP.
-7. **SHIFT** — web-documentário.
+## Deployment
 
-## Personalização
+The portfolio is designed to be deployed on **Vercel**:
 
-- `components/portfolio-home.tsx` — composição da homepage, animações, filtros e secções.
-- `components/site-header.tsx` — navbar e seletor de idiomas.
-- `components/project-case-study.tsx` — conteúdo dos estudos de caso em PT/EN.
-- `components/project-visual.tsx` — capas ilustrativas e conceitos visuais.
-- `components/project-gallery.tsx` — galeria de screenshots.
-- `components/terminal.tsx` — terminal interativo com comandos disponíveis em ambos os idiomas.
-- `app/globals.css` — estilos responsivos e dos botões CV / idioma.
+1. Push the repository to GitHub.
+2. Import `portfolio-pedropacheco` into Vercel.
+3. Select the **Next.js** framework preset and deploy.
+4. Add the public URL to the **Live Demo** section above.
 
-## Publicação
+New commits to the connected deployment branch can trigger automatic deployments.
 
-Enviar **o conteúdo de `portfolio-dev/`** para um repositório GitHub e importar esse repositório na Vercel com o preset Next.js. A pasta `node_modules` e os ficheiros `.next` são gerados pelas ferramentas e não devem ser enviados ao GitHub (já estão no `.gitignore`).
+## Contact
 
-Este ZIP não contém o código da plataforma privada SIGE DEALL nem informação interna dessa plataforma.
+**Pedro Pacheco**  
+Junior Full-Stack Developer · Multimedia Student at ISLA Gaia
+
+- **Email:** [a22411046@mail.islagaia.pt](mailto:a22411046@mail.islagaia.pt)
+- **GitHub:** [github.com/pedropacheco004](https://github.com/pedropacheco004)
+- **CV:** [Pedro Pacheco — Curriculum Vitae (PDF)](public/Pedro_Pacheco_CV.pdf)
+
+---
+
+*Built with Next.js, React, TypeScript and GSAP.*
