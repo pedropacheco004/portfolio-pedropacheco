@@ -8,9 +8,7 @@ A bilingual, interactive portfolio built with **Next.js, React, TypeScript and G
 
 ## Live Demo
 
-**Coming soon — the portfolio will be deployed on Vercel.**
-
-<!-- After deployment, replace the line above with your actual public URL, for example: [Visit Portfolio](https://YOUR-REAL-URL.vercel.app). -->
+[Visit Portfolio](https://portfolio-pedropacheco.vercel.app/)
 
 ## About This Portfolio
 
