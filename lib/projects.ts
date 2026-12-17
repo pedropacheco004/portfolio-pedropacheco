@@ -41,7 +41,7 @@ export const projects: Project[] = [
     problem: 'A necessidade de consolidar informação sobre empreendimentos, tarefas, documentos, fornecedores e operações financeiras numa única solução com acessos diferenciados.',
     approach: 'Desenvolvimento de uma aplicação Laravel modular, com Eloquent, interfaces Livewire, autenticação, permissões por perfil, páginas operacionais, relatórios e dashboards para diferentes funções.',
     modules: ['Empreendimentos e acompanhamento', 'Tarefas, planeamento e obra', 'Fornecedores, orçamentos, adjudicações e compras', 'Documentação e processos legais', 'Comercial e frações', 'Financeiro, autos e pagamentos', 'Riscos, reuniões e decisões', 'Relatórios, notificações e dashboard executivo', 'Autenticação e permissões por perfil'],
-    note: 'Projeto privado. Não são divulgados capturas de ecrã, dados, código-fonte nem interfaces internas. A representação gráfica é um diagrama conceptual criado exclusivamente para o portfólio; não corresponde à interface real do SIGE DEALL.'
+    note: 'Projeto privado. Não são divulgados capturas de ecrã, dados, código-fonte nem interfaces internas.'
   },
   {
     slug: 'codeviso', number: '02', title: 'CodeViso', eyebrow: 'FULL-STACK · CLIENT PLATFORM',

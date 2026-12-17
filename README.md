@@ -2,7 +2,7 @@
 
 **Junior Full-Stack Developer · Multimedia Student at ISLA Gaia**
 
-A bilingual, interactive portfolio built with **Next.js, React, TypeScript and GSAP** to showcase my software development experience, freelance work and academic projects.
+A bilingual portfolio built with **Next.js, React and TypeScript** to showcase my software development experience, freelance work and academic projects.
 
 [GitHub Profile](https://github.com/pedropacheco004) · [Email Me](mailto:a22411046@mail.islagaia.pt) · [Download CV](public/Pedro_Pacheco_CV.pdf)
 
@@ -20,9 +20,9 @@ It brings together full-stack platforms, client websites, mobile development and
 
 - **Portuguese / English interface** with a language switcher in the navigation bar.
 - **Detailed project case studies**, with a dedicated page for each project.
-- **Interactive project gallery** with filtering and real screenshots of CodeViso.
-- **Animated interfaces** and transitions built with GSAP.
-- **Interactive terminal** with commands in both supported languages.
+- **Project list with filtering** and a gallery of real CodeViso screenshots.
+- **Animated ASCII artwork** in the hero, rendered live on a canvas from a drawn image (static when reduced motion is on).
+- **Clean, light design** with a restrained colour palette and Inter typography.
 - **Responsive layout** for desktop, tablet and mobile devices.
 - **Downloadable CV** and direct contact links.
 - **Privacy-conscious project presentations**, without exposing private client systems.
@@ -34,7 +34,7 @@ It brings together full-stack platforms, client websites, mobile development and
 | Framework | Next.js 15 (App Router), React 19 |
 | Language | TypeScript |
 | Styling | Tailwind CSS, CSS3 |
-| Animation | GSAP |
+| Animation | Canvas 2D (ASCII rendering) |
 | UI & icons | Lucide React |
 | Tooling | Node.js, npm, Git, GitHub |
 | Hosting | Vercel (planned deployment) |
@@ -125,7 +125,7 @@ The portfolio supports **Portuguese (PT)** and **English (EN)**. Visitors can ch
 
 Translation and language-state files:
 
-- `lib/ui-text.ts` — navigation, homepage, terminal and shared interface text.
+- `lib/ui-text.ts` — navigation, homepage and shared interface text.
 - `lib/project-translations.ts` — English project descriptions and screenshot captions.
 - `lib/projects.ts` — project data, original Portuguese content and links.
 - `components/language-provider.tsx` — React language context and persistence.
@@ -137,7 +137,7 @@ Translation and language-state files:
 ```text
 app/                         Next.js pages, layouts and global styles
   projetos/[slug]/           Individual project case-study pages
-components/                  Reusable UI, navigation, gallery and terminal
+components/                  Reusable UI, navigation, gallery and ASCII animation
 lib/                         Project data and bilingual content
 public/
   images/codeviso/           Project screenshots
@@ -166,4 +166,4 @@ Junior Full-Stack Developer · Multimedia Student at ISLA Gaia
 
 ---
 
-*Built with Next.js, React, TypeScript and GSAP.*
+*Built with Next.js, React and TypeScript.*

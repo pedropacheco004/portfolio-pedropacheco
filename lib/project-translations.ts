@@ -19,7 +19,7 @@ const english: Record<string, ProjectCopy> = {
     problem: 'Bringing together information about developments, tasks, documents, suppliers and financial operations in a single system with role-specific access.',
     approach: 'Built a modular Laravel application using Eloquent, Livewire interfaces, authentication, role-based permissions, operational views, reports and dashboards tailored to different user roles.',
     modules: ['Real estate developments and monitoring', 'Tasks, schedules and construction progress', 'Suppliers, budgets, contract awards and purchasing', 'Documents and legal processes', 'Commercial management and property units', 'Finance, progress certifications and payments', 'Risks, meetings and decisions', 'Reports, notifications and executive dashboard', 'Authentication and role-based access control'],
-    note: 'Private project. No internal screenshots, data, source code or private interfaces are disclosed. The illustration is a conceptual diagram created solely for this portfolio and does not represent the real SIGE DEALL interface.',
+    note: 'Private project. No internal screenshots, data, source code or private interfaces are disclosed.',
   },
   codeviso: {
     description: 'Website and management platform with an admin dashboard, content publishing, messaging and a dedicated client portal.',

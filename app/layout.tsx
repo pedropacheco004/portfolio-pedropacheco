@@ -4,7 +4,7 @@ import { SiteHeader } from '@/components/site-header';
 import { LanguageProvider } from '@/components/language-provider';
 
 export const metadata: Metadata = {
-  title: { default: 'Pedro Pacheco — Developer Portfolio', template: '%s | Pedro Pacheco' },
+  title: { default: 'Pedro Pacheco — Developer', template: '%s | Pedro Pacheco' },
   description: 'Pedro Pacheco — portfólio de desenvolvimento de software, projetos full-stack em Laravel/PHP, aplicações Android em Kotlin e websites.',
   keywords: ['Pedro Pacheco', 'software developer', 'portfólio', 'Laravel', 'PHP', 'Kotlin', 'Python', 'C#', 'C++'],
   icons: { icon: '/favicon.svg' },

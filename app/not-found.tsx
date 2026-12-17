@@ -5,5 +5,5 @@ import { uiText } from '@/lib/ui-text';
 export default function NotFound() {
   const { language } = useLanguage();
   const t = uiText[language].notFound;
-  return <main className="not-found page-container"><span>404 / NOT FOUND</span><h1>{t.title}<span>.</span></h1><Link href="/">{t.home} ↗</Link></main>;
+  return <main className="not-found container"><span>404</span><h1>{t.title}</h1><Link className="btn btn-ghost" href="/">{t.home}</Link></main>;
 }

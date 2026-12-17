@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect } from 'react';
-import { ArrowLeft, ArrowUpRight, Check, ChevronRight, Layers3, LockKeyhole, TerminalSquare } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, LockKeyhole } from 'lucide-react';
 import { ProjectVisual } from '@/components/project-visual';
 import { ProjectGallery } from '@/components/project-gallery';
 import { useLanguage } from '@/components/language-provider';
@@ -17,23 +17,46 @@ export function ProjectCaseStudy({ project: original, next }: { project: Project
     document.title = `${project.title} | Pedro Pacheco`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', project.description);
   }, [language, project.title, project.description]);
-  return <main className="case-page">
-    <section className="case-hero page-container">
-      <Link href="/#projetos" className="case-back"><ArrowLeft size={16}/>{t.back}</Link>
-      <div className="case-kicker"><span>CASE STUDY / {project.number}</span><span>{t.development} · {project.year}</span></div>
-      <div className="case-heading"><div><div className="case-category"><span className="status-dot"/>{project.eyebrow}</div><h1>{project.title}<span className="case-dot">.</span></h1><p>{project.intro}</p></div><div className="case-heading-icon"><Layers3 size={39}/></div></div>
-      <div className="case-metadata"><div><span>{t.type}</span><strong>{categoryLabels[language][project.category]}</strong></div><div><span>{t.responsibility}</span><strong>{project.role}</strong></div><div><span>{t.year}</span><strong>{project.year}</strong></div>
-        <div>{project.external ? <a className="case-external" href={project.external} rel="noopener noreferrer" target="_blank">{project.externalLabel || t.visit} <ArrowUpRight size={18}/></a> : project.repository ? <a className="case-external" href={project.repository} rel="noopener noreferrer" target="_blank">{t.github} <ArrowUpRight size={18}/></a> : <span className="case-private"><LockKeyhole size={15}/>{project.slug === 'sige-deall' ? t.private : t.caseStudy}</span>}</div>
-      </div>
+
+  const link = project.external
+    ? <a className="btn btn-primary" href={project.external} rel="noopener noreferrer" target="_blank">{t.visit} <ArrowUpRight size={16}/></a>
+    : project.repository
+      ? <a className="btn btn-primary" href={project.repository} rel="noopener noreferrer" target="_blank">{t.github} <ArrowUpRight size={16}/></a>
+      : project.slug === 'sige-deall' ? <span className="private"><LockKeyhole size={15}/> {t.private}</span> : null;
+
+  return <main className="case">
+    <section className="container case-head">
+      <Link href="/#projetos" className="back"><ArrowLeft size={16}/> {t.back}</Link>
+      <h1>{project.title}</h1>
+      <p className="case-intro">{project.intro}</p>
+      <dl className="case-meta">
+        <div><dt>{t.type}</dt><dd>{categoryLabels[language][project.category]}</dd></div>
+        <div><dt>{t.responsibility}</dt><dd>{project.role}</dd></div>
+        <div><dt>{t.year}</dt><dd>{project.year}</dd></div>
+      </dl>
+      {link && <div className="case-link">{link}</div>}
     </section>
-    <section className="case-visual page-container"><ProjectVisual kind={project.visual} large/><span>{project.slug === 'codeviso' ? t.actualShot : t.conceptual}</span></section>
+
+    {project.visual === 'codeviso' && <section className="container">
+      <figure className="case-figure">
+        <ProjectVisual kind={project.visual} large/>
+        <figcaption>{t.actualShot}</figcaption>
+      </figure>
+    </section>}
+
+    <section className="container case-body">
+      <div className="case-row"><h2>{t.context}</h2><p>{project.problem}</p></div>
+      <div className="case-row"><h2>{t.approach}</h2><p>{project.approach}</p></div>
+      <div className="case-row"><h2>{t.features}</h2><ul className="feature-list">{project.modules.map(m => <li key={m}>{m}</li>)}</ul></div>
+      <div className="case-row"><h2>{t.technologies}</h2><div><ul className="tags">{project.stack.map(s => <li key={s}>{s}</li>)}</ul>{project.note && <p className="note">{project.note}</p>}</div></div>
+    </section>
+
     {project.gallery && <ProjectGallery gallery={project.gallery}/>}
-    <section className="case-content page-container">
-      <div className="case-content-grid"><div className="case-side-label">{t.context}</div><div><div className="eyebrow"><span className="eyebrow-line"/>{t.challenge}</div><h2>{t.problemTitle1}<br/><span>{t.problemTitle2}</span></h2><p>{project.problem}</p><div className="case-divider"/><div className="eyebrow"><span className="eyebrow-line"/>{t.approach}</div><h2>{t.approachTitle1}<br/><span>{t.approachTitle2}</span></h2><p>{project.approach}</p></div></div>
-      <div className="case-content-grid case-second-grid"><div className="case-side-label">{t.developmentSection}</div><div><div className="eyebrow"><span className="eyebrow-line"/>{t.features}</div><h2>{t.featuresTitle1}<br/><span>{t.featuresTitle2}</span></h2><div className="case-modules">{project.modules.map((module, i) => <div key={module}><span>{String(i + 1).padStart(2,'0')}</span><strong>{module}</strong><Check size={17}/></div>)}</div></div></div>
-      <div className="case-content-grid case-second-grid"><div className="case-side-label">{t.techSection}</div><div><div className="eyebrow"><span className="eyebrow-line"/> TECH STACK</div><h2>{t.technologiesTitle1}<br/><span>{t.technologiesTitle2}</span></h2><div className="case-stack">{project.stack.map(s => <span key={s}><TerminalSquare size={15}/>{s}</span>)}</div>{project.note && <div className="case-note"><LockKeyhole size={20}/><p>{project.note}</p></div>}</div></div>
+
+    <section className="container">
+      <Link href={`/projetos/${next.slug}`} className="next-link"><span>{t.next}</span><strong>{next.title} <ArrowRight size={20}/></strong></Link>
     </section>
-    <section className="case-next"><div className="page-container"><div className="eyebrow"><span className="eyebrow-line"/>{t.continue}</div><Link href={`/projetos/${next.slug}`} className="case-next-link"><div><span>{t.next} / {next.number}</span><h2>{next.title}</h2></div><ArrowUpRight size={42}/></Link><Link className="case-home" href="/#projetos"><ArrowLeft size={16}/>{t.all}</Link></div></section>
-    <footer className="site-footer page-container"><span>© {new Date().getFullYear()} PEDRO PACHECO</span><span>{t.built} ✳</span><Link href="/">{t.home} <ChevronRight size={14}/></Link></footer>
+
+    <footer className="site-footer container"><span>© {new Date().getFullYear()} Pedro Pacheco</span><Link href="/">{t.home}</Link></footer>
   </main>;
 }
