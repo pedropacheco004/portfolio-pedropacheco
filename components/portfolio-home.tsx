@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Download, Github, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 import { projects, type Category } from '@/lib/projects';
 import { useLanguage } from '@/components/language-provider';
 import { uiText, categoryLabels } from '@/lib/ui-text';
@@ -19,6 +19,7 @@ const stack = [
   ['Photoshop', 'Illustrator', 'CorelDRAW', 'DaVinci Resolve', '3ds Max'],
 ];
 const EMAIL = 'a22411046@mail.islagaia.pt';
+const LINKEDIN = 'https://www.linkedin.com/in/pedro-pacheco-232183252/';
 
 export function PortfolioHome() {
   const { language } = useLanguage();
@@ -46,6 +47,7 @@ export function PortfolioHome() {
         <a className="btn btn-primary" href="#projetos">{t.viewProjects} <ArrowRight size={16}/></a>
         <a className="btn btn-ghost" href="/Pedro_Pacheco_CV.pdf" download="Pedro_Pacheco_CV.pdf"><Download size={16}/> {t.downloadCV}</a>
         <a className="btn btn-ghost" href="https://github.com/pedropacheco004" target="_blank" rel="noopener noreferrer"><Github size={16}/> GitHub</a>
+        <a className="btn btn-ghost" href={LINKEDIN} target="_blank" rel="noopener noreferrer"><Linkedin size={16}/> LinkedIn</a>
       </div>
       </div>
     </section>
@@ -102,6 +104,7 @@ export function PortfolioHome() {
       <div className="contact-links">
         <a href={`mailto:${EMAIL}`}><Mail size={17}/> {EMAIL}</a>
         <a href="https://github.com/pedropacheco004" target="_blank" rel="noopener noreferrer"><Github size={17}/> github.com/pedropacheco004</a>
+        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer"><Linkedin size={17}/> LinkedIn</a>
         <a href="/Pedro_Pacheco_CV.pdf" download="Pedro_Pacheco_CV.pdf"><Download size={17}/> {t.downloadCV}</a>
       </div>
     </section>

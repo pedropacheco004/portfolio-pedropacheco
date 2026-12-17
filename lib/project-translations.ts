@@ -70,6 +70,14 @@ const english: Record<string, ProjectCopy> = {
     approach: 'Created the website, embedded videos, built document pages and configured the domain and DNS records.',
     modules: ['Video content', 'Documentation pages', 'Social sharing metadata', 'Domain and DNS setup', 'Responsive layout'],
   },
+  'em-campo': {
+    description: 'Multimedia coverage of ISLA Gaia sports events, with a web platform of photo galleries organised by event and match.',
+    intro: 'An academic project from the Multimedia degree at ISLA Gaia covering the institution\'s sports competitions through photography and video.',
+    role: 'Multimedia production and web development',
+    problem: 'Promoting university sport by capturing the key moments of football and volleyball competitions.',
+    approach: 'Produced photo and video content, backed by a web platform with a gallery organised by event and match and an admin dashboard for the team to manage and publish content.',
+    modules: ['Football and volleyball photo coverage', 'Video production', 'Gallery organised by event and match', 'Admin dashboard', 'Content management and publishing', 'Graphic design'],
+  },
 };
 
 const galleryEnglish: Record<string, { title: string; group: string }> = {

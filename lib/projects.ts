@@ -1,5 +1,5 @@
 export type Category = 'Profissional' | 'Académico' | 'Criativo' | 'Pessoal';
-export type Visual = 'sige' | 'codeviso' | 'fredemundus' | 'bala' | 'anchor' | 'music' | 'shift';
+export type Visual = 'sige' | 'codeviso' | 'fredemundus' | 'bala' | 'anchor' | 'music' | 'shift' | 'emcampo';
 
 export type ProjectScreenshot = {
   src: string;
@@ -121,6 +121,17 @@ export const projects: Project[] = [
     problem: 'Publicar conteúdos audiovisuais e materiais de produção numa experiência web estruturada.',
     approach: 'Criação do website, incorporação de vídeos, páginas documentais e configuração de domínio e DNS.',
     modules: ['Conteúdos em vídeo', 'Páginas de documentação', 'Metadados sociais', 'Domínio e DNS', 'Layout responsivo']
+  },
+  {
+    slug: 'em-campo', number: '08', title: 'Em Campo', eyebrow: 'SPORTS COVERAGE · MULTIMEDIA',
+    category: 'Académico', year: '2026', visual: 'emcampo', external: 'https://isla-emcampo.pt/', externalLabel: 'Visitar website',
+    description: 'Cobertura multimédia dos eventos desportivos do ISLA Gaia, com uma plataforma web de galerias fotográficas organizadas por evento e jogo.',
+    intro: 'Projeto académico da Licenciatura em Multimédia do ISLA Gaia dedicado à cobertura fotográfica e audiovisual das competições desportivas da instituição.',
+    role: 'Produção multimédia e desenvolvimento web',
+    stack: ['PHP', 'JavaScript', 'HTML', 'CSS', 'Multimédia'],
+    problem: 'Valorizar e divulgar a atividade desportiva académica, registando os momentos mais relevantes das competições de futebol e voleibol.',
+    approach: 'Produção de conteúdos fotográficos e audiovisuais, complementada por uma plataforma web com galeria organizada por eventos e jogos e um painel de administração para a equipa gerir e publicar os conteúdos.',
+    modules: ['Cobertura fotográfica de futebol e voleibol', 'Produção audiovisual', 'Galeria organizada por eventos e jogos', 'Painel de administração', 'Gestão e publicação de conteúdos', 'Design gráfico']
   },
 ];
 
